@@ -67,7 +67,7 @@
     document.querySelectorAll('img').forEach(fix);
     const b = document.createElement('div');
     b.className = 'demo-ribbon';
-    const rel = 'https://github.com/githubflyideas/vyos-sflow/releases/latest', repo = 'https://github.com/githubflyideas/vyos-sflow';
+    const rel = 'https://github.com/route66traffic66-star/vyos-sflow/releases/latest', repo = 'https://github.com/route66traffic66-star/vyos-sflow';
     b.innerHTML = zh
       ? `这是 vyos-sflow 的在线演示（只读，数据为模拟流量）。 <a href="${rel}">下载</a> · <a href="${repo}">GitHub</a>`
       : `This is the vyos-sflow demo (read-only, simulated traffic). <a href="${rel}">Download</a> · <a href="${repo}">GitHub</a>`;
