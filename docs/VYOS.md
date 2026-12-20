@@ -9,8 +9,8 @@ Start with the README's direct-execution steps. `./vyos-sflow serve` creates `./
 Use the optional offline installer on Linux amd64 with systemd, Bash, curl, administrator access and standard file/account utilities:
 
 ```sh
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.run &&
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.run &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
 sha256sum --ignore-missing -c SHA256SUMS &&
 sudo bash vyos-sflow-1.5.18-linux-amd64.run
 ```
@@ -21,7 +21,7 @@ The simple wizard refuses nonempty existing data directories or custom configura
 
 ## Run with Docker
 
-The official container image at `ghcr.io/githubflyideas/vyos-sflow` runs the collector with the Web UI on `0.0.0.0:8066` and sFlow on UDP `6343` inside the container:
+The official container image at `ghcr.io/route66traffic66-star/vyos-sflow` runs the collector with the Web UI on `0.0.0.0:8066` and sFlow on UDP `6343` inside the container:
 
 ```sh
 # HOST_IP: an address of this host (its LAN address; 127.0.0.1 keeps a port to this machine only).
@@ -30,7 +30,7 @@ docker run -d --name vyos-sflow \
   -p HOST_IP:8066:8066 -p HOST_IP:6343:6343/udp \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
-  ghcr.io/githubflyideas/vyos-sflow:1.5.18
+  ghcr.io/route66traffic66-star/vyos-sflow:1.5.18
 ```
 
 That keeps flow records 48 hours and hourly rankings 2 days, the default. For day-by-day rankings, add one more line before the image name, for example `-e VYOS_SFLOW_RETENTION_DAYS=7 \` (any of 3 to 7), and the rest of the command stays the same; the History page then ranks each two hours of the days from 2 days ago back to the number you set. Only 2 to 7 are accepted. Going to more days keeps everything; going to fewer days needs `-e VYOS_SFLOW_ACCEPT_48H_RETENTION=true` as well, because rankings older than 2 days are then deleted (back up the volume first). To change a running container, remove it with `docker rm -f vyos-sflow` and run the new command with the same volume.
