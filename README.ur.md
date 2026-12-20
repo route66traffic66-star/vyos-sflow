@@ -9,7 +9,7 @@
 
 VyOS اور Linux کے لیے مقامی sFlow ٹریفک تجزیہ۔ اپنے براؤزر میں یا SSH کے ذریعے بینڈوڈتھ، سب سے زیادہ ٹریفک بھیجنے والے اور حالیہ فلو ریکارڈ دیکھیں۔
 
-**▶ [لائیو ڈیمو آزمائیں (صرف پڑھنے کے لیے، نقلی ٹریفک)](https://githubflyideas.github.io/vyos-sflow/demo/)**
+**▶ [لائیو ڈیمو آزمائیں (صرف پڑھنے کے لیے، نقلی ٹریفک)](https://route66traffic66-star.github.io/vyos-sflow/demo/)**
 
 [فوری آغاز](#فوری-آغاز) · [مزید ترتیبات](#مزید-ترتیبات) · [ٹرمینل منظر](#عارضی-ٹرمینل-منظر-tui) · [اسکرین شاٹس](#اسکرین-شاٹس) · [صارف رہنما](docs/MANUAL.md) · [سروس کی تنصیب](docs/VYOS.md)
 
@@ -48,8 +48,8 @@ exit
 راؤٹر پر قابل تحریر ڈائریکٹری میں:
 
 ```sh
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
 sha256sum --ignore-missing -c SHA256SUMS &&
 tar -xzf vyos-sflow-1.5.18-linux-amd64.tar.gz &&
 cd vyos-sflow-1.5.18-linux-amd64 &&
@@ -110,7 +110,7 @@ docker run -d --name vyos-sflow \
   -p HOST_IP:8066:8066 -p HOST_IP:6343:6343/udp \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 **History صفحے پر دن بہ دن درجہ بندیاں**، یہاں 7 دن پہلے تک۔ واحد فرق `VYOS_SFLOW_RETENTION_DAYS=7` والی سطر ہے (3 سے 7 میں سے کوئی بھی)؛ فلو ریکارڈ 48 گھنٹے رہتے ہیں:
@@ -123,12 +123,12 @@ docker run -d --name vyos-sflow \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
   -e VYOS_SFLOW_RETENTION_DAYS=7 \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 دونوں میں سے ایک چلائیں۔ صرف 2 سے 7 قبول ہیں۔ موجودہ کنٹینر بدلنے کے لیے اسے ہٹائیں (`docker rm -f vyos-sflow`) اور اسی والیوم کے ساتھ دوسری کمانڈ چلائیں: زیادہ دنوں پر جانے سے سب کچھ برقرار رہتا ہے؛ کم دنوں پر جانے کے لیے `-e VYOS_SFLOW_ACCEPT_48H_RETENTION=true` بھی درکار ہے، کیونکہ 2 دن سے پرانی فی گھنٹہ درجہ بندیاں پھر ہمیشہ کے لیے حذف ہو جاتی ہیں (پہلے والیوم کا بیک اپ لیں)۔
 
-`http://HOST_IP:8066` کھولیں اور اپنے مقرر کردہ پاس ورڈ کے ساتھ `admin` کے طور پر سائن ان کریں۔ پاس ورڈ کے لیے کم از کم 12 حروف درکار ہیں اور یہ صرف تازہ والیوم پر لاگو ہوتا ہے؛ موجودہ والیوم اپنے اکاؤنٹس برقرار رکھتا ہے۔ اپنے راؤٹر کے sFlow کو ہوسٹ پر UDP 6343 کی طرف کریں؛ بھیجنے والا پہلا آلہ ہی واحد قبول شدہ ہے۔ ڈیٹا بیس ڈیٹا والیوم میں شامل ہے، اس لیے نصب یا چلانے کے لیے کوئی الگ ڈیٹا بیس سرور نہیں ہے۔ اگر آپ چاہیں تو `latest` کے بجائے کوئی ریلیز مقرر کریں، مثال کے طور پر `ghcr.io/githubflyideas/vyos-sflow:1.5.18`۔
+`http://HOST_IP:8066` کھولیں اور اپنے مقرر کردہ پاس ورڈ کے ساتھ `admin` کے طور پر سائن ان کریں۔ پاس ورڈ کے لیے کم از کم 12 حروف درکار ہیں اور یہ صرف تازہ والیوم پر لاگو ہوتا ہے؛ موجودہ والیوم اپنے اکاؤنٹس برقرار رکھتا ہے۔ اپنے راؤٹر کے sFlow کو ہوسٹ پر UDP 6343 کی طرف کریں؛ بھیجنے والا پہلا آلہ ہی واحد قبول شدہ ہے۔ ڈیٹا بیس ڈیٹا والیوم میں شامل ہے، اس لیے نصب یا چلانے کے لیے کوئی الگ ڈیٹا بیس سرور نہیں ہے۔ اگر آپ چاہیں تو `latest` کے بجائے کوئی ریلیز مقرر کریں، مثال کے طور پر `ghcr.io/route66traffic66-star/vyos-sflow:1.5.18`۔
 
 ### عارضی ٹرمینل منظر (TUI)
 

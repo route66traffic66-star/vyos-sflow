@@ -9,7 +9,7 @@
 
 为 VyOS 和 Linux 做的本地 sFlow 流量分析。在浏览器里或通过 SSH 查看带宽、流量大户和最近的流记录。
 
-**▶ [试用在线演示（只读，模拟流量）](https://githubflyideas.github.io/vyos-sflow/demo/)**
+**▶ [试用在线演示（只读，模拟流量）](https://route66traffic66-star.github.io/vyos-sflow/demo/)**
 
 [快速开始](#快速开始) · [更多设置](#更多设置) · [终端视图](#临时终端视图tui) · [截图](#截图) · [用户手册](docs/MANUAL.md) · [服务安装](docs/VYOS.md)
 
@@ -48,8 +48,8 @@ exit
 在路由器上一个可写的目录里：
 
 ```sh
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
 sha256sum --ignore-missing -c SHA256SUMS &&
 tar -xzf vyos-sflow-1.5.18-linux-amd64.tar.gz &&
 cd vyos-sflow-1.5.18-linux-amd64 &&
@@ -110,7 +110,7 @@ docker run -d --name vyos-sflow \
   -p HOST_IP:8066:8066 -p HOST_IP:6343:6343/udp \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 **History 页面逐日排名**，这里回看 7 天。唯一区别是 `VYOS_SFLOW_RETENTION_DAYS=7` 这一行（3 到 7 任意值）；流记录仍是 48 小时：
@@ -123,12 +123,12 @@ docker run -d --name vyos-sflow \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
   -e VYOS_SFLOW_RETENTION_DAYS=7 \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 两条命令运行一条。只接受 2 到 7。要改已有容器，删掉它（`docker rm -f vyos-sflow`），用同一个卷运行另一条命令：天数变多什么都不丢；天数变少还需要 `-e VYOS_SFLOW_ACCEPT_48H_RETENTION=true`，因为 2 天以前的逐小时排名会被永久删除（先备份卷）。
 
-打开 `http://HOST_IP:8066`，用 `admin` 和你设的密码登录。密码至少 12 个字符，且只对新卷生效；已有卷保留原有账号。把路由器的 sFlow 指向主机 UDP 6343；第一个发送的设备是唯一被接受的。数据库内嵌在数据卷里，不需要另装或运行数据库服务器。想固定版本而不是 `latest` 也可以，例如 `ghcr.io/githubflyideas/vyos-sflow:1.5.18`。
+打开 `http://HOST_IP:8066`，用 `admin` 和你设的密码登录。密码至少 12 个字符，且只对新卷生效；已有卷保留原有账号。把路由器的 sFlow 指向主机 UDP 6343；第一个发送的设备是唯一被接受的。数据库内嵌在数据卷里，不需要另装或运行数据库服务器。想固定版本而不是 `latest` 也可以，例如 `ghcr.io/route66traffic66-star/vyos-sflow:1.5.18`。
 
 ### 临时终端视图（TUI）
 

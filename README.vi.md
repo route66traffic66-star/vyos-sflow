@@ -9,7 +9,7 @@
 
 Phân tích lưu lượng sFlow cục bộ cho VyOS và Linux. Xem băng thông, các đầu mối lưu lượng lớn nhất và các bản ghi luồng gần đây trong trình duyệt của bạn hoặc qua SSH.
 
-**▶ [Thử bản demo trực tiếp (chỉ đọc, lưu lượng mô phỏng)](https://githubflyideas.github.io/vyos-sflow/demo/)**
+**▶ [Thử bản demo trực tiếp (chỉ đọc, lưu lượng mô phỏng)](https://route66traffic66-star.github.io/vyos-sflow/demo/)**
 
 [Bắt đầu nhanh](#bắt-đầu-nhanh) · [Cài đặt thêm](#cài-đặt-thêm) · [Chế độ xem terminal](#chế-độ-xem-terminal-tạm-thời-tui) · [Ảnh chụp màn hình](#ảnh-chụp-màn-hình) · [Hướng dẫn sử dụng](docs/MANUAL.md) · [Cài đặt dịch vụ](docs/VYOS.md)
 
@@ -48,8 +48,8 @@ exit
 Trong một thư mục có thể ghi trên bộ định tuyến:
 
 ```sh
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
 sha256sum --ignore-missing -c SHA256SUMS &&
 tar -xzf vyos-sflow-1.5.18-linux-amd64.tar.gz &&
 cd vyos-sflow-1.5.18-linux-amd64 &&
@@ -110,7 +110,7 @@ docker run -d --name vyos-sflow \
   -p HOST_IP:8066:8066 -p HOST_IP:6343:6343/udp \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 **bảng xếp hạng theo từng ngày trên trang History**, ở đây cho 7 ngày ngược lại. Khác biệt duy nhất là dòng `VYOS_SFLOW_RETENTION_DAYS=7` (bất kỳ giá trị nào từ 3 đến 7); bản ghi luồng vẫn là 48 giờ:
@@ -123,12 +123,12 @@ docker run -d --name vyos-sflow \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
   -e VYOS_SFLOW_RETENTION_DAYS=7 \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 Chạy một trong hai lệnh. Chỉ các giá trị từ 2 đến 7 được chấp nhận. Để thay đổi một container hiện có, hãy xóa nó (`docker rm -f vyos-sflow`) và chạy lệnh còn lại với cùng volume: chuyển sang nhiều ngày hơn sẽ giữ mọi thứ; chuyển sang ít ngày hơn cũng cần `-e VYOS_SFLOW_ACCEPT_48H_RETENTION=true`, vì các bảng xếp hạng theo giờ cũ hơn 2 ngày khi đó sẽ bị xóa vĩnh viễn (hãy sao lưu volume trước).
 
-Mở `http://HOST_IP:8066` và đăng nhập với tên `admin` bằng mật khẩu bạn đã đặt. Mật khẩu cần ít nhất 12 ký tự và chỉ áp dụng cho một volume mới; một volume hiện có giữ nguyên các tài khoản của nó. Hãy trỏ sFlow của bộ định tuyến tới UDP 6343 trên máy chủ; thiết bị đầu tiên gửi là thiết bị duy nhất được chấp nhận. Cơ sở dữ liệu được nhúng trong volume dữ liệu, nên không có máy chủ cơ sở dữ liệu riêng nào phải cài đặt hay chạy. Hãy cố định một bản phát hành thay vì `latest` nếu bạn muốn, ví dụ `ghcr.io/githubflyideas/vyos-sflow:1.5.18`.
+Mở `http://HOST_IP:8066` và đăng nhập với tên `admin` bằng mật khẩu bạn đã đặt. Mật khẩu cần ít nhất 12 ký tự và chỉ áp dụng cho một volume mới; một volume hiện có giữ nguyên các tài khoản của nó. Hãy trỏ sFlow của bộ định tuyến tới UDP 6343 trên máy chủ; thiết bị đầu tiên gửi là thiết bị duy nhất được chấp nhận. Cơ sở dữ liệu được nhúng trong volume dữ liệu, nên không có máy chủ cơ sở dữ liệu riêng nào phải cài đặt hay chạy. Hãy cố định một bản phát hành thay vì `latest` nếu bạn muốn, ví dụ `ghcr.io/route66traffic66-star/vyos-sflow:1.5.18`.
 
 ### Chế độ xem terminal tạm thời (TUI)
 

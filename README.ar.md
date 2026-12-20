@@ -9,7 +9,7 @@
 
 تحليل محلي لحركة sFlow لـ VyOS وLinux. اعرض عرض النطاق والمضيفين الأكثر حركة وسجلات التدفق الحديثة في متصفحك أو عبر SSH.
 
-**▶ [جرّب العرض الحي (للقراءة فقط، حركة محاكاة)](https://githubflyideas.github.io/vyos-sflow/demo/)**
+**▶ [جرّب العرض الحي (للقراءة فقط، حركة محاكاة)](https://route66traffic66-star.github.io/vyos-sflow/demo/)**
 
 [بدء سريع](#بدء-سريع) · [إعدادات إضافية](#إعدادات-إضافية) · [عرض الطرفية](#عرض-طرفي-مؤقت-tui) · [لقطات الشاشة](#لقطات-الشاشة) · [دليل المستخدم](docs/MANUAL.md) · [تثبيت الخدمة](docs/VYOS.md)
 
@@ -48,8 +48,8 @@ exit
 في دليل قابل للكتابة على الموجه:
 
 ```sh
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
 sha256sum --ignore-missing -c SHA256SUMS &&
 tar -xzf vyos-sflow-1.5.18-linux-amd64.tar.gz &&
 cd vyos-sflow-1.5.18-linux-amd64 &&
@@ -110,7 +110,7 @@ docker run -d --name vyos-sflow \
   -p HOST_IP:8066:8066 -p HOST_IP:6343:6343/udp \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 **تصنيفات يوما بيوم في صفحة History**، هنا لمدة 7 أيام إلى الوراء. الفرق الوحيد هو سطر `VYOS_SFLOW_RETENTION_DAYS=7` (أي من 3 إلى 7)؛ تبقى سجلات التدفق 48 ساعة:
@@ -123,12 +123,12 @@ docker run -d --name vyos-sflow \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
   -e VYOS_SFLOW_RETENTION_DAYS=7 \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 شغّل واحدا من الاثنين. يُقبل فقط من 2 إلى 7. لتغيير حاوية موجودة، أزلها (`docker rm -f vyos-sflow`) وشغّل الأمر الآخر بوحدة التخزين نفسها: الانتقال إلى أيام أكثر يحتفظ بكل شيء؛ الانتقال إلى أيام أقل يحتاج أيضا إلى `-e VYOS_SFLOW_ACCEPT_48H_RETENTION=true`، لأن تصنيفات كل ساعة الأقدم من يومين تُحذف عندئذ نهائيا (انسخ وحدة التخزين احتياطيا أولا).
 
-افتح `http://HOST_IP:8066` وسجّل الدخول بصفة `admin` بكلمة المرور التي عيّنتها. تحتاج كلمة المرور إلى 12 حرفا على الأقل وتنطبق فقط على وحدة تخزين جديدة؛ تحتفظ وحدة التخزين الموجودة بحساباتها. وجّه sFlow الخاص بموجهك إلى UDP 6343 على المضيف؛ أول جهاز يرسل هو الوحيد المقبول. قاعدة البيانات مضمّنة في وحدة تخزين البيانات، لذلك لا يوجد خادم قاعدة بيانات منفصل لتثبيته أو تشغيله. ثبّت إصدارا بدلا من `latest` إذا فضّلت، على سبيل المثال `ghcr.io/githubflyideas/vyos-sflow:1.5.18`.
+افتح `http://HOST_IP:8066` وسجّل الدخول بصفة `admin` بكلمة المرور التي عيّنتها. تحتاج كلمة المرور إلى 12 حرفا على الأقل وتنطبق فقط على وحدة تخزين جديدة؛ تحتفظ وحدة التخزين الموجودة بحساباتها. وجّه sFlow الخاص بموجهك إلى UDP 6343 على المضيف؛ أول جهاز يرسل هو الوحيد المقبول. قاعدة البيانات مضمّنة في وحدة تخزين البيانات، لذلك لا يوجد خادم قاعدة بيانات منفصل لتثبيته أو تشغيله. ثبّت إصدارا بدلا من `latest` إذا فضّلت، على سبيل المثال `ghcr.io/route66traffic66-star/vyos-sflow:1.5.18`.
 
 ### عرض طرفي مؤقت (TUI)
 

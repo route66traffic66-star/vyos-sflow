@@ -9,7 +9,7 @@
 
 VyOS와 Linux를 위한 로컬 sFlow 트래픽 분석입니다. 브라우저나 SSH를 통해 대역폭, 상위 통신 상대, 최근 플로 레코드를 확인하세요.
 
-**▶ [라이브 데모 사용해 보기(읽기 전용, 시뮬레이션된 트래픽)](https://githubflyideas.github.io/vyos-sflow/demo/)**
+**▶ [라이브 데모 사용해 보기(읽기 전용, 시뮬레이션된 트래픽)](https://route66traffic66-star.github.io/vyos-sflow/demo/)**
 
 [빠른 시작](#빠른-시작) · [추가 설정](#추가-설정) · [터미널 보기](#임시-터미널-보기-tui) · [스크린샷](#스크린샷) · [사용자 매뉴얼](docs/MANUAL.md) · [서비스 설치](docs/VYOS.md)
 
@@ -48,8 +48,8 @@ exit
 라우터의 쓰기 가능한 디렉터리에서:
 
 ```sh
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
 sha256sum --ignore-missing -c SHA256SUMS &&
 tar -xzf vyos-sflow-1.5.18-linux-amd64.tar.gz &&
 cd vyos-sflow-1.5.18-linux-amd64 &&
@@ -110,7 +110,7 @@ docker run -d --name vyos-sflow \
   -p HOST_IP:8066:8066 -p HOST_IP:6343:6343/udp \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 **History 페이지의 날짜별 순위**, 여기서는 7일 전까지입니다. 유일한 차이는 `VYOS_SFLOW_RETENTION_DAYS=7` 줄입니다(3부터 7 중 하나); 플로 레코드는 48시간으로 유지됩니다:
@@ -123,12 +123,12 @@ docker run -d --name vyos-sflow \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
   -e VYOS_SFLOW_RETENTION_DAYS=7 \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 둘 중 하나를 실행하세요. 2부터 7까지만 허용됩니다. 기존 컨테이너를 변경하려면 이를 제거하고(`docker rm -f vyos-sflow`) 같은 볼륨으로 다른 명령을 실행하세요: 일수를 늘리면 모든 것이 유지됩니다; 일수를 줄이면 2일보다 오래된 시간당 순위가 영구히 삭제되므로 `-e VYOS_SFLOW_ACCEPT_48H_RETENTION=true`도 필요합니다(먼저 볼륨을 백업하세요).
 
-`http://HOST_IP:8066`을 열고 설정한 비밀번호로 `admin`으로 로그인하세요. 비밀번호는 최소 12자 이상이어야 하며 새 볼륨에만 적용됩니다; 기존 볼륨은 계정을 유지합니다. 라우터의 sFlow를 호스트의 UDP 6343으로 향하게 하세요; 처음 전송한 장치만 허용됩니다. 데이터베이스는 데이터 볼륨에 내장되어 있어 별도로 설치하거나 실행할 데이터베이스 서버가 없습니다. 원한다면 `latest` 대신 릴리스를 고정하세요. 예를 들어 `ghcr.io/githubflyideas/vyos-sflow:1.5.18`입니다.
+`http://HOST_IP:8066`을 열고 설정한 비밀번호로 `admin`으로 로그인하세요. 비밀번호는 최소 12자 이상이어야 하며 새 볼륨에만 적용됩니다; 기존 볼륨은 계정을 유지합니다. 라우터의 sFlow를 호스트의 UDP 6343으로 향하게 하세요; 처음 전송한 장치만 허용됩니다. 데이터베이스는 데이터 볼륨에 내장되어 있어 별도로 설치하거나 실행할 데이터베이스 서버가 없습니다. 원한다면 `latest` 대신 릴리스를 고정하세요. 예를 들어 `ghcr.io/route66traffic66-star/vyos-sflow:1.5.18`입니다.
 
 ### 임시 터미널 보기 (TUI)
 

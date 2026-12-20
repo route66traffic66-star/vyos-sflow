@@ -9,7 +9,7 @@
 
 Analisis lalu lintas sFlow lokal untuk VyOS dan Linux. Lihat bandwidth, pengirim lalu lintas teratas, dan catatan aliran terbaru di browser Anda atau melalui SSH.
 
-**▶ [Coba demo langsung (hanya-baca, lalu lintas simulasi)](https://githubflyideas.github.io/vyos-sflow/demo/)**
+**▶ [Coba demo langsung (hanya-baca, lalu lintas simulasi)](https://route66traffic66-star.github.io/vyos-sflow/demo/)**
 
 [Mulai cepat](#mulai-cepat) · [Pengaturan lain](#pengaturan-lain) · [Tampilan terminal](#tampilan-terminal-sementara-tui) · [Tangkapan layar](#tangkapan-layar) · [Panduan pengguna](docs/MANUAL.md) · [Instalasi layanan](docs/VYOS.md)
 
@@ -48,8 +48,8 @@ exit
 Di direktori yang dapat ditulis pada router:
 
 ```sh
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
 sha256sum --ignore-missing -c SHA256SUMS &&
 tar -xzf vyos-sflow-1.5.18-linux-amd64.tar.gz &&
 cd vyos-sflow-1.5.18-linux-amd64 &&
@@ -110,7 +110,7 @@ docker run -d --name vyos-sflow \
   -p HOST_IP:8066:8066 -p HOST_IP:6343:6343/udp \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 **peringkat hari demi hari di halaman History**, di sini untuk 7 hari ke belakang. Satu-satunya perbedaan adalah baris `VYOS_SFLOW_RETENTION_DAYS=7` (nilai mana pun dari 3 hingga 7); catatan aliran tetap 48 jam:
@@ -123,12 +123,12 @@ docker run -d --name vyos-sflow \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
   -e VYOS_SFLOW_RETENTION_DAYS=7 \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 Jalankan salah satu dari keduanya. Hanya 2 hingga 7 yang diterima. Untuk mengubah kontainer yang ada, hapus kontainer itu (`docker rm -f vyos-sflow`) dan jalankan perintah lain dengan volume yang sama: beralih ke lebih banyak hari mempertahankan semuanya; beralih ke lebih sedikit hari juga memerlukan `-e VYOS_SFLOW_ACCEPT_48H_RETENTION=true`, karena peringkat per jam yang lebih lama dari 2 hari kemudian dihapus selamanya (cadangkan volume terlebih dahulu).
 
-Buka `http://HOST_IP:8066` dan masuk sebagai `admin` dengan kata sandi yang Anda atur. Kata sandi memerlukan setidaknya 12 karakter dan hanya berlaku untuk volume baru; volume yang ada mempertahankan akunnya. Arahkan sFlow router Anda ke UDP 6343 di host; perangkat pertama yang mengirim adalah satu-satunya yang diterima. Basis data tertanam dalam volume data, sehingga tidak ada server basis data terpisah untuk diinstal atau dijalankan. Sematkan rilis alih-alih `latest` jika Anda mau, misalnya `ghcr.io/githubflyideas/vyos-sflow:1.5.18`.
+Buka `http://HOST_IP:8066` dan masuk sebagai `admin` dengan kata sandi yang Anda atur. Kata sandi memerlukan setidaknya 12 karakter dan hanya berlaku untuk volume baru; volume yang ada mempertahankan akunnya. Arahkan sFlow router Anda ke UDP 6343 di host; perangkat pertama yang mengirim adalah satu-satunya yang diterima. Basis data tertanam dalam volume data, sehingga tidak ada server basis data terpisah untuk diinstal atau dijalankan. Sematkan rilis alih-alih `latest` jika Anda mau, misalnya `ghcr.io/route66traffic66-star/vyos-sflow:1.5.18`.
 
 ### Tampilan terminal sementara (TUI)
 

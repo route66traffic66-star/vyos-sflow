@@ -9,7 +9,7 @@
 
 VyOS এবং Linux-এর জন্য স্থানীয় sFlow ট্রাফিক বিশ্লেষণ। আপনার ব্রাউজারে বা SSH দিয়ে ব্যান্ডউইথ, সবচেয়ে বেশি ট্রাফিক পাঠানো হোস্ট এবং সাম্প্রতিক ফ্লো রেকর্ড দেখুন।
 
-**▶ [লাইভ ডেমো দেখুন (শুধু পড়া যাবে, সিমুলেটেড ট্রাফিক)](https://githubflyideas.github.io/vyos-sflow/demo/)**
+**▶ [লাইভ ডেমো দেখুন (শুধু পড়া যাবে, সিমুলেটেড ট্রাফিক)](https://route66traffic66-star.github.io/vyos-sflow/demo/)**
 
 [দ্রুত শুরু](#দ্রুত-শুরু) · [আরও সেটিংস](#আরও-সেটিংস) · [টার্মিনাল ভিউ](#অস্থায়ী-টার্মিনাল-ভিউ-tui) · [স্ক্রিনশট](#স্ক্রিনশট) · [ব্যবহারকারীর ম্যানুয়াল](docs/MANUAL.md) · [সার্ভিস ইনস্টলেশন](docs/VYOS.md)
 
@@ -48,8 +48,8 @@ exit
 রাউটারে লেখা যায় এমন একটি ডিরেক্টরিতে:
 
 ```sh
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
 sha256sum --ignore-missing -c SHA256SUMS &&
 tar -xzf vyos-sflow-1.5.18-linux-amd64.tar.gz &&
 cd vyos-sflow-1.5.18-linux-amd64 &&
@@ -110,7 +110,7 @@ docker run -d --name vyos-sflow \
   -p HOST_IP:8066:8066 -p HOST_IP:6343:6343/udp \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 **History পেজে দিন অনুযায়ী তালিকা**, এখানে 7 দিন পেছনে। একমাত্র পার্থক্য হলো `VYOS_SFLOW_RETENTION_DAYS=7` লাইনটি (3 থেকে 7-এর যেকোনোটি); ফ্লো রেকর্ড 48 ঘণ্টাই থাকে:
@@ -123,12 +123,12 @@ docker run -d --name vyos-sflow \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
   -e VYOS_SFLOW_RETENTION_DAYS=7 \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 দুটির যেকোনো একটি চালান। শুধু 2 থেকে 7 গৃহীত হয়। বিদ্যমান কন্টেইনার বদলাতে, সেটি সরান (`docker rm -f vyos-sflow`) এবং একই ভলিউম দিয়ে অন্য কমান্ডটি চালান: বেশি দিনে গেলে সবকিছু থেকে যায়; কম দিনে গেলে `-e VYOS_SFLOW_ACCEPT_48H_RETENTION=true`-ও লাগে, কারণ 2 দিনের চেয়ে পুরনো প্রতি ঘণ্টার তালিকা তখন চিরতরে মুছে যায় (আগে ভলিউমের ব্যাকআপ নিন)।
 
-`http://HOST_IP:8066` খুলুন এবং আপনার সেট করা পাসওয়ার্ড দিয়ে `admin` হিসেবে সাইন ইন করুন। পাসওয়ার্ডে অন্তত 12টি অক্ষর লাগে এবং এটি শুধু নতুন ভলিউমের ক্ষেত্রে প্রযোজ্য; বিদ্যমান ভলিউম তার অ্যাকাউন্টগুলো রেখে দেয়। আপনার রাউটারের sFlow হোস্টের UDP 6343-এর দিকে পাঠান; যে ডিভাইস প্রথমে পাঠায়, শুধু সেটিই গৃহীত হয়। ডাটাবেস ডেটা ভলিউমের ভেতরে এমবেড করা, তাই আলাদা ডাটাবেস সার্ভার ইনস্টল বা চালানোর দরকার নেই। পছন্দ হলে `latest`-এর বদলে একটি রিলিজ নির্দিষ্ট করে দিন, উদাহরণস্বরূপ `ghcr.io/githubflyideas/vyos-sflow:1.5.18`।
+`http://HOST_IP:8066` খুলুন এবং আপনার সেট করা পাসওয়ার্ড দিয়ে `admin` হিসেবে সাইন ইন করুন। পাসওয়ার্ডে অন্তত 12টি অক্ষর লাগে এবং এটি শুধু নতুন ভলিউমের ক্ষেত্রে প্রযোজ্য; বিদ্যমান ভলিউম তার অ্যাকাউন্টগুলো রেখে দেয়। আপনার রাউটারের sFlow হোস্টের UDP 6343-এর দিকে পাঠান; যে ডিভাইস প্রথমে পাঠায়, শুধু সেটিই গৃহীত হয়। ডাটাবেস ডেটা ভলিউমের ভেতরে এমবেড করা, তাই আলাদা ডাটাবেস সার্ভার ইনস্টল বা চালানোর দরকার নেই। পছন্দ হলে `latest`-এর বদলে একটি রিলিজ নির্দিষ্ট করে দিন, উদাহরণস্বরূপ `ghcr.io/route66traffic66-star/vyos-sflow:1.5.18`।
 
 ### অস্থায়ী টার্মিনাল ভিউ (TUI)
 

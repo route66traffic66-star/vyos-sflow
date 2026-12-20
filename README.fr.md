@@ -9,7 +9,7 @@
 
 Analyse locale du trafic sFlow pour VyOS et Linux. Consultez la bande passante, les principaux émetteurs et les enregistrements de flux récents dans votre navigateur ou par SSH.
 
-**▶ [Essayez la démo en ligne (lecture seule, trafic simulé)](https://githubflyideas.github.io/vyos-sflow/demo/)**
+**▶ [Essayez la démo en ligne (lecture seule, trafic simulé)](https://route66traffic66-star.github.io/vyos-sflow/demo/)**
 
 [Démarrage rapide](#démarrage-rapide) · [Plus de réglages](#plus-de-réglages) · [Vue terminal](#vue-terminal-temporaire-tui) · [Captures d'écran](#captures-décran) · [Manuel d'utilisation](docs/MANUAL.md) · [Installation en service](docs/VYOS.md)
 
@@ -48,8 +48,8 @@ exit
 Dans un répertoire accessible en écriture sur le routeur :
 
 ```sh
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
 sha256sum --ignore-missing -c SHA256SUMS &&
 tar -xzf vyos-sflow-1.5.18-linux-amd64.tar.gz &&
 cd vyos-sflow-1.5.18-linux-amd64 &&
@@ -110,7 +110,7 @@ docker run -d --name vyos-sflow \
   -p HOST_IP:8066:8066 -p HOST_IP:6343:6343/udp \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 **Classements jour par jour sur la page History**, ici pour 7 jours en arrière. La seule différence est la ligne `VYOS_SFLOW_RETENTION_DAYS=7` (n'importe quelle valeur de 3 à 7) ; les enregistrements de flux restent à 48 heures :
@@ -123,12 +123,12 @@ docker run -d --name vyos-sflow \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
   -e VYOS_SFLOW_RETENTION_DAYS=7 \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 Lancez l'une des deux. Seules les valeurs de 2 à 7 sont acceptées. Pour changer un conteneur existant, supprimez-le (`docker rm -f vyos-sflow`) et lancez l'autre commande avec le même volume : passer à plus de jours conserve tout ; passer à moins de jours demande aussi `-e VYOS_SFLOW_ACCEPT_48H_RETENTION=true`, car les classements horaires plus anciens que 2 jours sont alors supprimés définitivement (sauvegardez d'abord le volume).
 
-Ouvrez `http://HOST_IP:8066` et connectez-vous comme `admin` avec le mot de passe que vous avez défini. Le mot de passe demande au moins 12 caractères et ne s'applique qu'à un volume neuf ; un volume existant garde ses comptes. Pointez le sFlow de votre routeur vers l'UDP 6343 sur l'hôte ; le premier appareil qui envoie est le seul accepté. La base de données est intégrée au volume de données, donc il n'y a pas de serveur de base de données séparé à installer ou à lancer. Épinglez une version au lieu de `latest` si vous préférez, par exemple `ghcr.io/githubflyideas/vyos-sflow:1.5.18`.
+Ouvrez `http://HOST_IP:8066` et connectez-vous comme `admin` avec le mot de passe que vous avez défini. Le mot de passe demande au moins 12 caractères et ne s'applique qu'à un volume neuf ; un volume existant garde ses comptes. Pointez le sFlow de votre routeur vers l'UDP 6343 sur l'hôte ; le premier appareil qui envoie est le seul accepté. La base de données est intégrée au volume de données, donc il n'y a pas de serveur de base de données séparé à installer ou à lancer. Épinglez une version au lieu de `latest` si vous préférez, par exemple `ghcr.io/route66traffic66-star/vyos-sflow:1.5.18`.
 
 ### Vue terminal temporaire (TUI)
 

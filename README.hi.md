@@ -9,7 +9,7 @@
 
 VyOS और Linux के लिए स्थानीय sFlow ट्रैफ़िक विश्लेषण। अपने ब्राउज़र में या SSH पर बैंडविड्थ, सबसे अधिक ट्रैफ़िक वाले होस्ट और हाल के फ़्लो रिकॉर्ड देखें।
 
-**▶ [लाइव डेमो आज़माएँ (केवल पढ़ने के लिए, अनुकरण किया गया ट्रैफ़िक)](https://githubflyideas.github.io/vyos-sflow/demo/)**
+**▶ [लाइव डेमो आज़माएँ (केवल पढ़ने के लिए, अनुकरण किया गया ट्रैफ़िक)](https://route66traffic66-star.github.io/vyos-sflow/demo/)**
 
 [त्वरित शुरुआत](#त्वरित-शुरुआत) · [अधिक सेटिंग्स](#अधिक-सेटिंग्स) · [टर्मिनल दृश्य](#अस्थायी-टर्मिनल-दृश्य-tui) · [स्क्रीनशॉट](#स्क्रीनशॉट) · [उपयोगकर्ता मैनुअल](docs/MANUAL.md) · [सेवा स्थापना](docs/VYOS.md)
 
@@ -48,8 +48,8 @@ exit
 राउटर पर किसी लिखने योग्य डायरेक्टरी में:
 
 ```sh
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
 sha256sum --ignore-missing -c SHA256SUMS &&
 tar -xzf vyos-sflow-1.5.18-linux-amd64.tar.gz &&
 cd vyos-sflow-1.5.18-linux-amd64 &&
@@ -110,7 +110,7 @@ docker run -d --name vyos-sflow \
   -p HOST_IP:8066:8066 -p HOST_IP:6343:6343/udp \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 **History पेज पर दिन-दर-दिन रैंकिंग**, यहाँ 7 दिन पीछे के लिए। एकमात्र अंतर `VYOS_SFLOW_RETENTION_DAYS=7` पंक्ति है (3 से 7 में से कोई भी); फ़्लो रिकॉर्ड 48 घंटे रहते हैं:
@@ -123,12 +123,12 @@ docker run -d --name vyos-sflow \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
   -e VYOS_SFLOW_RETENTION_DAYS=7 \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 दोनों में से एक चलाएँ। केवल 2 से 7 स्वीकार किए जाते हैं। मौजूदा कंटेनर बदलने के लिए, उसे हटाएँ (`docker rm -f vyos-sflow`) और उसी वॉल्यूम के साथ दूसरा कमांड चलाएँ: अधिक दिनों पर जाने से सब कुछ बना रहता है; कम दिनों पर जाने के लिए `-e VYOS_SFLOW_ACCEPT_48H_RETENTION=true` भी चाहिए, क्योंकि 2 दिनों से पुरानी प्रति घंटा रैंकिंग तब हमेशा के लिए हट जाती हैं (पहले वॉल्यूम का बैकअप लें)।
 
-`http://HOST_IP:8066` खोलें और अपने सेट किए पासवर्ड के साथ `admin` के रूप में साइन इन करें। पासवर्ड कम से कम 12 अक्षरों का होना चाहिए और केवल ताज़ा वॉल्यूम पर लागू होता है; मौजूदा वॉल्यूम अपने खाते रखता है। अपने राउटर का sFlow होस्ट पर UDP 6343 की ओर इंगित करें; भेजने वाला पहला डिवाइस ही एकमात्र स्वीकृत डिवाइस है। डेटाबेस डेटा वॉल्यूम में अंतर्निहित है, इसलिए स्थापित या चलाने के लिए कोई अलग डेटाबेस सर्वर नहीं है। अगर आप पसंद करते हैं तो `latest` के बजाय कोई रिलीज़ पिन करें, उदाहरण के लिए `ghcr.io/githubflyideas/vyos-sflow:1.5.18`।
+`http://HOST_IP:8066` खोलें और अपने सेट किए पासवर्ड के साथ `admin` के रूप में साइन इन करें। पासवर्ड कम से कम 12 अक्षरों का होना चाहिए और केवल ताज़ा वॉल्यूम पर लागू होता है; मौजूदा वॉल्यूम अपने खाते रखता है। अपने राउटर का sFlow होस्ट पर UDP 6343 की ओर इंगित करें; भेजने वाला पहला डिवाइस ही एकमात्र स्वीकृत डिवाइस है। डेटाबेस डेटा वॉल्यूम में अंतर्निहित है, इसलिए स्थापित या चलाने के लिए कोई अलग डेटाबेस सर्वर नहीं है। अगर आप पसंद करते हैं तो `latest` के बजाय कोई रिलीज़ पिन करें, उदाहरण के लिए `ghcr.io/route66traffic66-star/vyos-sflow:1.5.18`।
 
 ### अस्थायी टर्मिनल दृश्य (TUI)
 

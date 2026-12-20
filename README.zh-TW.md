@@ -9,7 +9,7 @@
 
 為 VyOS 和 Linux 做的本機 sFlow 流量分析。在瀏覽器裡或透過 SSH 查看頻寬、流量大戶和最近的流量紀錄。
 
-**▶ [試用線上展示（唯讀，模擬流量）](https://githubflyideas.github.io/vyos-sflow/demo/)**
+**▶ [試用線上展示（唯讀，模擬流量）](https://route66traffic66-star.github.io/vyos-sflow/demo/)**
 
 [快速開始](#快速開始) · [更多設定](#更多設定) · [終端機檢視](#臨時終端機檢視tui) · [截圖](#截圖) · [使用者手冊](docs/MANUAL.md) · [服務安裝](docs/VYOS.md)
 
@@ -48,8 +48,8 @@ exit
 在路由器上一個可寫的目錄裡：
 
 ```sh
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
 sha256sum --ignore-missing -c SHA256SUMS &&
 tar -xzf vyos-sflow-1.5.18-linux-amd64.tar.gz &&
 cd vyos-sflow-1.5.18-linux-amd64 &&
@@ -110,7 +110,7 @@ docker run -d --name vyos-sflow \
   -p HOST_IP:8066:8066 -p HOST_IP:6343:6343/udp \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 **History 頁面逐日排名**，這裡回看 7 天。唯一差別是 `VYOS_SFLOW_RETENTION_DAYS=7` 這一行（3 到 7 任意值）；流量紀錄仍是 48 小時：
@@ -123,12 +123,12 @@ docker run -d --name vyos-sflow \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
   -e VYOS_SFLOW_RETENTION_DAYS=7 \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 兩條指令執行一條。只接受 2 到 7。要改既有容器，刪掉它（`docker rm -f vyos-sflow`），用同一個磁碟區執行另一條指令：天數變多什麼都不遺失；天數變少還需要 `-e VYOS_SFLOW_ACCEPT_48H_RETENTION=true`，因為 2 天以前的逐小時排名會被永久刪除（先備份磁碟區）。
 
-開啟 `http://HOST_IP:8066`，用 `admin` 和你設的密碼登入。密碼至少 12 個字元，且只對新磁碟區生效；既有磁碟區保留原有帳號。把路由器的 sFlow 指向主機 UDP 6343；第一個傳送的裝置是唯一被接受的。資料庫內嵌在資料磁碟區裡，不需要另裝或執行資料庫伺服器。想固定版本而不是 `latest` 也可以，例如 `ghcr.io/githubflyideas/vyos-sflow:1.5.18`。
+開啟 `http://HOST_IP:8066`，用 `admin` 和你設的密碼登入。密碼至少 12 個字元，且只對新磁碟區生效；既有磁碟區保留原有帳號。把路由器的 sFlow 指向主機 UDP 6343；第一個傳送的裝置是唯一被接受的。資料庫內嵌在資料磁碟區裡，不需要另裝或執行資料庫伺服器。想固定版本而不是 `latest` 也可以，例如 `ghcr.io/route66traffic66-star/vyos-sflow:1.5.18`。
 
 ### 臨時終端機檢視（TUI）
 

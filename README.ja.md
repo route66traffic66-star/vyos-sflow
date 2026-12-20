@@ -9,7 +9,7 @@
 
 VyOS と Linux のためのローカルな sFlow トラフィック分析。帯域幅、上位の通信相手、最近のフローレコードをブラウザまたは SSH 経由で確認できます。
 
-**▶ [ライブデモを試す（読み取り専用、シミュレートされたトラフィック）](https://githubflyideas.github.io/vyos-sflow/demo/)**
+**▶ [ライブデモを試す（読み取り専用、シミュレートされたトラフィック）](https://route66traffic66-star.github.io/vyos-sflow/demo/)**
 
 [クイックスタート](#クイックスタート) · [その他の設定](#その他の設定) · [ターミナル表示](#一時的なターミナル表示-tui) · [スクリーンショット](#スクリーンショット) · [ユーザーマニュアル](docs/MANUAL.md) · [サービスとしてのインストール](docs/VYOS.md)
 
@@ -48,8 +48,8 @@ exit
 ルーター上の書き込み可能なディレクトリで：
 
 ```sh
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz &&
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/SHA256SUMS &&
 sha256sum --ignore-missing -c SHA256SUMS &&
 tar -xzf vyos-sflow-1.5.18-linux-amd64.tar.gz &&
 cd vyos-sflow-1.5.18-linux-amd64 &&
@@ -110,7 +110,7 @@ docker run -d --name vyos-sflow \
   -p HOST_IP:8066:8066 -p HOST_IP:6343:6343/udp \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 **History ページの日ごとのランキング**、ここでは 7 日前まで。唯一の違いは `VYOS_SFLOW_RETENTION_DAYS=7` の行です（3 から 7 のいずれか）。フローレコードは 48 時間のままです：
@@ -123,12 +123,12 @@ docker run -d --name vyos-sflow \
   -v vyos-sflow-data:/data \
   -e VYOS_SFLOW_PASSWORD='choose-a-password' \
   -e VYOS_SFLOW_RETENTION_DAYS=7 \
-  ghcr.io/githubflyideas/vyos-sflow:latest
+  ghcr.io/route66traffic66-star/vyos-sflow:latest
 ```
 
 どちらか 1 つを実行してください。2 から 7 だけが受け付けられます。既存のコンテナを変更するには、それを削除し（`docker rm -f vyos-sflow`）、同じボリュームで他方のコマンドを実行してください。日数を増やす場合はすべてが保持されます。日数を減らす場合は、2 日より古い時間ごとのランキングが完全に削除されるため、`-e VYOS_SFLOW_ACCEPT_48H_RETENTION=true` も必要です（先にボリュームをバックアップしてください）。
 
-`http://HOST_IP:8066` を開き、設定したパスワードで `admin` としてサインインしてください。パスワードは少なくとも 12 文字必要で、新しいボリュームにのみ適用されます。既存のボリュームはそのアカウントを保持します。ルーターの sFlow をホストの UDP 6343 に向けてください。最初に送信したデバイスだけが受け付けられます。データベースはデータボリュームに組み込まれているため、別途インストールしたり実行したりするデータベースサーバーはありません。好みに応じて、`latest` の代わりにリリースを固定してください。たとえば `ghcr.io/githubflyideas/vyos-sflow:1.5.18` です。
+`http://HOST_IP:8066` を開き、設定したパスワードで `admin` としてサインインしてください。パスワードは少なくとも 12 文字必要で、新しいボリュームにのみ適用されます。既存のボリュームはそのアカウントを保持します。ルーターの sFlow をホストの UDP 6343 に向けてください。最初に送信したデバイスだけが受け付けられます。データベースはデータボリュームに組み込まれているため、別途インストールしたり実行したりするデータベースサーバーはありません。好みに応じて、`latest` の代わりにリリースを固定してください。たとえば `ghcr.io/route66traffic66-star/vyos-sflow:1.5.18` です。
 
 ### 一時的なターミナル表示 (TUI)
 
