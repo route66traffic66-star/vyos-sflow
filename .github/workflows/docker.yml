@@ -98,7 +98,7 @@ jobs:
             VERSION=${{ needs.gate.outputs.ver }}
             COMMIT=${{ needs.gate.outputs.build_commit }}
           tags: |
-            ghcr.io/githubflyideas/vyos-sflow:${{ needs.gate.outputs.ver }}
-            ghcr.io/githubflyideas/vyos-sflow:latest
+            ghcr.io/route66traffic66-star/vyos-sflow:${{ needs.gate.outputs.ver }}
+            ghcr.io/route66traffic66-star/vyos-sflow:latest
             docker.io/${{ vars.DOCKERHUB_USER || 'githubflyideas' }}/vyos-sflow:${{ needs.gate.outputs.ver }}
             docker.io/${{ vars.DOCKERHUB_USER || 'githubflyideas' }}/vyos-sflow:latest
