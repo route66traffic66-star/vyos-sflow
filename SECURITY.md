@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Report it privately through GitHub: **Security › Report a vulnerability** on
-this repository ([direct link](https://github.com/githubflyideas/vyos-sflow/security/advisories/new)).
+this repository ([direct link](https://github.com/route66traffic66-star/vyos-sflow/security/advisories/new)).
 Please do not open a public issue for it.
 
 Say which version you tested (`vyos-sflow version`), what an attacker needs
@@ -40,7 +40,7 @@ verify. With [cosign](https://docs.sigstore.dev/cosign/system_config/installatio
 
 ```sh
 cosign verify-blob --bundle SHA256SUMS.sigstore.json \
-  --certificate-identity-regexp '^https://github.com/githubflyideas/vyos-sflow/\.github/workflows/ci\.yml@refs/(heads/main|tags/v.*)$' \
+  --certificate-identity-regexp '^https://github.com/route66traffic66-star/vyos-sflow/\.github/workflows/ci\.yml@refs/(heads/main|tags/v.*)$' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   SHA256SUMS
 sha256sum --ignore-missing -c SHA256SUMS
