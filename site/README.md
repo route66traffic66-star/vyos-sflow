@@ -1,6 +1,6 @@
 # Project website
 
-The site at https://githubflyideas.github.io/vyos-sflow/ is built from this
+The site at https://route66traffic66-star.github.io/vyos-sflow/ is built from this
 folder by `site/build.py` (Python standard library only) and published by
 `.github/workflows/pages.yml` on every push to `main` that touches `site/`
 or `docs/images/`.

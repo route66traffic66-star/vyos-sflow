@@ -23,7 +23,7 @@ import sys
 
 import mdlite
 
-SITE = "https://githubflyideas.github.io/vyos-sflow/"
+SITE = "https://route66traffic66-star.github.io/vyos-sflow/"
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 OUT = os.path.join(REPO, "_site")
@@ -33,8 +33,8 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..6
 # the same image the web UI uses as its favicon).
 MARK = '<img src="{root}assets/logo-mark.svg" alt="" width="44" height="44">'
 NAV = [("home", "", "Home"), ("demo", "demo/", "Demo"), ("blog", "blog/", "Blog"),
-       ("", "https://github.com/githubflyideas/vyos-sflow/releases", "Download"),
-       ("", "https://github.com/githubflyideas/vyos-sflow", "GitHub")]
+       ("", "https://github.com/route66traffic66-star/vyos-sflow/releases", "Download"),
+       ("", "https://github.com/route66traffic66-star/vyos-sflow", "GitHub")]
 # html lang and text direction of each post language
 LANGS = {"ar": "rtl", "ur": "rtl"}
 # directory name -> (BCP 47 tag for lang/hreflang, og:locale, index label)
@@ -143,7 +143,7 @@ def page(rel, title, desc, body, cur="", image="assets/img/screenshots/vyos/web-
 <body>
 <header class="site-head"><div class="in"><a class="brand" href="{root or './'}">{mark}<span>vyos-<b>sflow</b></span></a><nav aria-label="Site">{nav}</nav></div></header>
 {body.replace("{root}", root)}
-<footer class="site-foot"><span>vyos-sflow · local sFlow traffic analysis for VyOS and Linux</span><span><a href="https://github.com/githubflyideas/vyos-sflow/blob/main/LICENSE">Licence</a> · <a href="https://github.com/githubflyideas/vyos-sflow/issues">Issues</a> · <a href="{root}blog/feed.xml">Feed</a></span></footer>
+<footer class="site-foot"><span>vyos-sflow · local sFlow traffic analysis for VyOS and Linux</span><span><a href="https://github.com/route66traffic66-star/vyos-sflow/blob/main/LICENSE">Licence</a> · <a href="https://github.com/route66traffic66-star/vyos-sflow/issues">Issues</a> · <a href="{root}blog/feed.xml">Feed</a></span></footer>
 </body>
 </html>
 """
@@ -291,7 +291,7 @@ def main():
                                 "inLanguage": lang_tag(p["lang"]),
                                 "datePublished": p["date"],
                                 "author": {"@type": "Organization", "name": "vyos-sflow developers",
-                                           "url": "https://github.com/githubflyideas/vyos-sflow"},
+                                           "url": "https://github.com/route66traffic66-star/vyos-sflow"},
                                 "publisher": {"@type": "Organization", "name": "vyos-sflow",
                                               "url": SITE},
                                 "image": SITE + img,
