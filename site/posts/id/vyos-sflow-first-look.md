@@ -42,7 +42,7 @@ Perangkatnya bukan VyOS? Idenya sama: arahkan ekspor sFlow perangkat itu ke mesi
 Lalu download dan jalankan:
 
 ```
-curl -fLO https://github.com/githubflyideas/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz
+curl -fLO https://github.com/route66traffic66-star/vyos-sflow/releases/download/v1.5.18/vyos-sflow-1.5.18-linux-amd64.tar.gz
 tar -xzf vyos-sflow-1.5.18-linux-amd64.tar.gz
 cd vyos-sflow-1.5.18-linux-amd64 && ./vyos-sflow serve
 ```
